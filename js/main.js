@@ -58,7 +58,7 @@ function renderProducts() {
       <article class="card reveal" style="--d:${(i % 4) * 0.08}s" data-id="${p.id}">
         <div class="card__inner">
           <div class="card__media">
-            <img src="${imgPath(p.img)}" alt="${p.name}: ${p.desc}" loading="lazy">
+            <img src="${imgPath(p.img)}" alt="${p.name}: ${p.desc}" loading="lazy" decoding="async">
             <div class="card__badges">
               ${off ? `<span class="badge badge--red">-${off}%</span>` : ''}
               ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
@@ -96,6 +96,13 @@ function preloader() {
   const finish = () => {
     document.body.classList.remove('is-loading');
     hero.classList.add('is-in');
+    // o vídeo (4,6 MB) só começa a baixar depois que a página abriu;
+    // até lá aparece a foto de capa (poster)
+    if (!reduced) {
+      const v = $('.hero__video'), s = $('source', v);
+      s.src = s.dataset.src; v.load();
+      v.play().catch(() => {});
+    }
   };
   if (reduced) { el.remove(); finish(); return; }
 
@@ -250,18 +257,25 @@ function countdown() {
    ========================================================= */
 function tilt() {
   if (!finePointer || reduced) return;
-  document.addEventListener('pointermove', e => {
-    const card = e.target.closest('.card');
-    $$('.card.is-tilt').forEach(c => { if (c !== card) { c.classList.remove('is-tilt'); $('.card__inner', c).style.transform = ''; } });
-    if (!card) return;
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    card.classList.add('is-tilt');
-    $('.card__inner', card).style.transform = `rotateY(${(x - .5) * 10}deg) rotateX(${(.5 - y) * 8}deg)`;
-    const m = $('.card__media', card);
-    m.style.setProperty('--mx', `${x * 100}%`);
-    m.style.setProperty('--my', `${y * 100}%`);
-  }, { passive: true });
+  // cada card cuida só de si; atualização no máximo 1x por frame.
+  // a posição do card só é medida de novo se a página rolou desde a última medida.
+  let scrollVer = 0;
+  addEventListener('scroll', () => { scrollVer++; }, { passive: true });
+  $$('.card').forEach(card => {
+    const inner = $('.card__inner', card), media = $('.card__media', card);
+    let r, ver = -1, raf = 0, ev;
+    const apply = () => {
+      raf = 0;
+      if (ver !== scrollVer) { r = card.getBoundingClientRect(); ver = scrollVer; }
+      const x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+      inner.style.transform = `rotateY(${(x - .5) * 10}deg) rotateX(${(.5 - y) * 8}deg)`;
+      media.style.setProperty('--mx', `${x * 100}%`);
+      media.style.setProperty('--my', `${y * 100}%`);
+    };
+    card.addEventListener('pointerenter', () => { ver = -1; });
+    card.addEventListener('pointermove', e => { ev = e; if (!raf) raf = requestAnimationFrame(apply); }, { passive: true });
+    card.addEventListener('pointerleave', () => { cancelAnimationFrame(raf); raf = 0; inner.style.transform = ''; });
+  });
 }
 
 /* =========================================================
@@ -281,15 +295,22 @@ function magnetic() {
 function cursor() {
   if (!finePointer || reduced) { $('.cursor')?.remove(); return; }
   const dot = $('.cursor__dot'), ring = $('.cursor__ring'), wrap = $('.cursor');
-  let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
-  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; dot.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`; }, { passive: true });
-  document.addEventListener('pointerover', e => wrap.classList.toggle('is-hover', !!e.target.closest('a, button, .card, summary, input, .look')));
+  let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, running = false, hover = false;
+  // o loop só roda enquanto o anel está se movendo; parado = zero custo
   const loop = () => {
-    rx += (x - rx) * .18; ry += (y - ry) * .18;
-    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
-    requestAnimationFrame(loop);
+    rx += (x - rx) * .2; ry += (y - ry) * .2;
+    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+    if (Math.abs(x - rx) + Math.abs(y - ry) > .3) requestAnimationFrame(loop); else running = false;
   };
-  loop();
+  addEventListener('pointermove', e => {
+    x = e.clientX; y = e.clientY;
+    dot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+    if (!running) { running = true; requestAnimationFrame(loop); }
+  }, { passive: true });
+  document.addEventListener('pointerover', e => {
+    const h = !!e.target.closest('a, button, .card, summary, input, .look');
+    if (h !== hover) { hover = h; wrap.classList.toggle('is-hover', h); }
+  });
 }
 
 /* =========================================================
@@ -318,7 +339,7 @@ function scrollScenes() {
   };
   wrapWords(manText);
 
-  let isDesktop;
+  let isDesktop, lit = 0;
   const layout = () => {
     isDesktop = innerWidth > 900 && !reduced;
     if (isDesktop) {
@@ -340,8 +361,8 @@ function scrollScenes() {
         const c = (r.top + r.height / 2 - vh / 2);
         p.style.transform = `translate3d(0, ${c * -(+p.dataset.speed || .1)}px, 0)`;
       });
-      // vídeo do hero afasta e escurece ao rolar
-      if (scrollY < vh * 1.2) {
+      // vídeo do hero afasta e escurece ao rolar (só enquanto está na tela)
+      if (scrollY < vh * 1.2 && heroVisible) {
         heroVideo.style.transform = `scale(${1.08 + scrollY / vh * .15}) translateY(${scrollY * .25}px)`;
         heroVideo.style.opacity = 1 - clamp(scrollY / vh, 0, .7);
       }
@@ -351,23 +372,38 @@ function scrollScenes() {
       const r = look.getBoundingClientRect();
       const p = clamp(-r.top / (r.height - vh), 0, 1);
       track.style.transform = `translate3d(${-p * look._dist}px, 0, 0)`;
-      prog.style.width = `${p * 100}%`;
-      // leve parallax interno nas fotos
-      $$('img', track).forEach((img, i) => { img.style.objectPosition = `${50 + (p * 100 - i * 14) * .25}% 50%`; });
+      prog.style.transform = `scaleX(${p})`;
     }
 
     const mr = man.getBoundingClientRect();
     if (mr.top < vh && mr.bottom > 0) {
       const p = clamp((vh * .9 - mr.top) / (mr.height * .45 + vh * .55), 0, 1);
       const n = Math.floor(p * words.length);
-      words.forEach((w, i) => w.classList.toggle('is-on', i < n));
+      // só mexe nas palavras que mudaram de estado
+      if (n !== lit) {
+        for (let i = Math.min(n, lit); i < Math.max(n, lit); i++) words[i].classList.toggle('is-on', i < n);
+        lit = n;
+      }
       manKanji.style.setProperty('--rot', `${(p - .5) * 20}deg`);
       manKanji.style.setProperty('--sc', `${.85 + p * .3}`);
     }
   };
 
+  // pausa vídeo + animações do hero e marquees quando saem da tela
+  let heroVisible = true;
+  const offIO = new IntersectionObserver(entries => entries.forEach(e => {
+    e.target.classList.toggle('is-off', !e.isIntersecting);
+    if (e.target.classList.contains('hero')) {
+      heroVisible = e.isIntersecting;
+      if (!heroVideo.currentSrc) return;
+      if (e.isIntersecting) heroVideo.play().catch(() => {}); else heroVideo.pause();
+    }
+  }), { rootMargin: '100px 0px' });
+  [$('.hero'), ...$$('.marquee')].forEach(el => offIO.observe(el));
+
+  let resizeT;
   layout(); update();
-  addEventListener('resize', () => { layout(); update(); });
+  addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => { layout(); update(); }, 150); });
   addEventListener('load', () => { layout(); update(); });
   let ticking = false;
   addEventListener('scroll', () => {

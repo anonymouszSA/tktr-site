@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+JP:wght@700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/logo.png">
+  <link rel="preload" as="image" href="assets/img/ed-group.jpg">
   <link rel="stylesheet" href="css/style.css">
 
   <script type="application/ld+json">
@@ -71,7 +72,7 @@
       <a href="#lookbook" class="nav__link" data-text="Lookbook">Lookbook</a>
     </nav>
     <a href="#top" class="header__logo" aria-label="TKTR® página inicial">
-      <img src="assets/img/logo.png" alt="TKTR®" width="1200" height="413">
+      <img src="assets/img/logo-sm.png" alt="TKTR®" width="400" height="138">
     </a>
     <nav class="nav nav--right" aria-label="Secundária">
       <a href="#manifesto" class="nav__link" data-text="Manifesto">Manifesto</a>
@@ -95,8 +96,8 @@
   <main>
     <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
-      <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/img/ed-group.jpg">
-        <source src="assets/video/intro.mp4" type="video/mp4">
+      <video class="hero__video" muted loop playsinline preload="none" poster="assets/img/ed-group.jpg">
+        <source data-src="assets/video/intro.mp4" type="video/mp4">
       </video>
       <div class="hero__shade"></div>
       <div class="hero__sparks" aria-hidden="true"></div>
@@ -172,7 +173,7 @@
     <!-- ============ EDITORIAL BANNER ============ -->
     <section class="banner" aria-labelledby="banner-title">
       <div class="banner__media parallax" data-speed="0.15">
-        <img src="assets/img/ed-hero.jpg" alt="Modelo de óculos escuros vestindo camiseta oversized preta TKTR® com logo prata" loading="lazy">
+        <img src="assets/img/ed-hero.jpg" alt="Modelo de óculos escuros vestindo camiseta oversized preta TKTR® com logo prata" loading="lazy" decoding="async">
       </div>
       <div class="banner__content">
         <p class="eyebrow reveal">Signature</p>
@@ -203,13 +204,13 @@
           <div class="lookbook__progress"><span></span></div>
         </header>
         <div class="lookbook__track">
-          <figure class="look look--tall"><img src="assets/img/ed-group.jpg" alt="Três modelos vestindo camisetas TKTR® com luz vermelha ao fundo" loading="lazy"><figcaption>01 / O Clã</figcaption></figure>
-          <figure class="look"><img src="assets/img/ur-fence.jpg" alt="Modelo encostado em grade vestindo camiseta TKTR® preta" loading="lazy"><figcaption>02 / Grade</figcaption></figure>
-          <figure class="look look--tall"><img src="assets/img/ed-lowangle.jpg" alt="Modelo em ângulo baixo com calça cargo e camiseta TKTR®" loading="lazy"><figcaption>03 / Concreto</figcaption></figure>
-          <figure class="look"><img src="assets/img/ur-back.jpg" alt="Costas de camiseta preta com kanji 戦 em prata e respingos vermelhos" loading="lazy"><figcaption>04 / 戦</figcaption></figure>
-          <figure class="look look--tall"><img src="assets/img/ur-white.jpg" alt="Modelo sentado vestindo camiseta TKTR® branca e boné preto" loading="lazy"><figcaption>05 / White Edition</figcaption></figure>
-          <figure class="look"><img src="assets/img/ed-sit.jpg" alt="Modelo agachado vestindo camiseta TKTR® preta e corrente prata" loading="lazy"><figcaption>06 / Silêncio</figcaption></figure>
-          <figure class="look look--wide"><img src="assets/img/ur-rack.jpg" alt="Arara com camisetas TKTR® pretas e brancas sob neon vermelho" loading="lazy"><figcaption>07 / Arsenal</figcaption></figure>
+          <figure class="look look--tall"><img src="assets/img/ed-group.jpg" alt="Três modelos vestindo camisetas TKTR® com luz vermelha ao fundo" loading="lazy" decoding="async"><figcaption>01 / O Clã</figcaption></figure>
+          <figure class="look"><img src="assets/img/ur-fence.jpg" alt="Modelo encostado em grade vestindo camiseta TKTR® preta" loading="lazy" decoding="async"><figcaption>02 / Grade</figcaption></figure>
+          <figure class="look look--tall"><img src="assets/img/ed-lowangle.jpg" alt="Modelo em ângulo baixo com calça cargo e camiseta TKTR®" loading="lazy" decoding="async"><figcaption>03 / Concreto</figcaption></figure>
+          <figure class="look"><img src="assets/img/ur-back.jpg" alt="Costas de camiseta preta com kanji 戦 em prata e respingos vermelhos" loading="lazy" decoding="async"><figcaption>04 / 戦</figcaption></figure>
+          <figure class="look look--tall"><img src="assets/img/ur-white.jpg" alt="Modelo sentado vestindo camiseta TKTR® branca e boné preto" loading="lazy" decoding="async"><figcaption>05 / White Edition</figcaption></figure>
+          <figure class="look"><img src="assets/img/ed-sit.jpg" alt="Modelo agachado vestindo camiseta TKTR® preta e corrente prata" loading="lazy" decoding="async"><figcaption>06 / Silêncio</figcaption></figure>
+          <figure class="look look--wide"><img src="assets/img/ur-rack.jpg" alt="Arara com camisetas TKTR® pretas e brancas sob neon vermelho" loading="lazy" decoding="async"><figcaption>07 / Arsenal</figcaption></figure>
         </div>
       </div>
     </section>
@@ -232,23 +233,23 @@
       </header>
       <div class="bento">
         <article class="bento__item bento__item--a reveal">
-          <img src="assets/img/ur-closeup.jpg" alt="Close da estampa TKTR® com textura metálica e kanji 戦" loading="lazy">
+          <img src="assets/img/ur-closeup.jpg" alt="Close da estampa TKTR® com textura metálica e kanji 戦" loading="lazy" decoding="async">
           <div class="bento__txt"><b>Estampa em alta definição</b><span>Textura de aço e vermelho vivo que não desbota na primeira lavagem.</span></div>
         </article>
         <article class="bento__item bento__item--b reveal">
-          <img src="assets/img/ur-tag.jpg" alt="Etiqueta interna TKTR® EST. 2026 tamanho L" loading="lazy">
+          <img src="assets/img/ur-tag.jpg" alt="Etiqueta interna TKTR® EST. 2026 tamanho L" loading="lazy" decoding="async">
           <div class="bento__txt"><b>Etiqueta própria</b><span>EST. 2026</span></div>
         </article>
         <article class="bento__item bento__item--c reveal">
-          <img src="assets/img/ed-sleeve.jpg" alt="Manga com estrela prateada bordada e etiqueta lateral TKTR®" loading="lazy">
+          <img src="assets/img/ed-sleeve.jpg" alt="Manga com estrela prateada bordada e etiqueta lateral TKTR®" loading="lazy" decoding="async">
           <div class="bento__txt"><b>Estrela na manga</b><span>A assinatura discreta.</span></div>
         </article>
         <article class="bento__item bento__item--d reveal">
-          <img src="assets/img/ur-hangtag.jpg" alt="Tag de papel preta com logo TKTR®" loading="lazy">
+          <img src="assets/img/ur-hangtag.jpg" alt="Tag de papel preta com logo TKTR®" loading="lazy" decoding="async">
           <div class="bento__txt"><b>Tag premium</b><span>Unboxing à altura.</span></div>
         </article>
         <article class="bento__item bento__item--e reveal">
-          <img src="assets/img/ed-flatlay.jpg" alt="Frente e costas de camisetas oversized pretas TKTR® com logo prata" loading="lazy">
+          <img src="assets/img/ed-flatlay.jpg" alt="Frente e costas de camisetas oversized pretas TKTR® com logo prata" loading="lazy" decoding="async">
           <div class="bento__txt"><b>Oversized de verdade</b><span>Ombro caído, corpo amplo, gola encorpada.</span></div>
         </article>
       </div>
@@ -281,7 +282,7 @@
 
     <!-- ============ NEWSLETTER ============ -->
     <section class="club" aria-labelledby="club-title">
-      <div class="club__bg parallax" data-speed="0.1"><img src="assets/img/ur-poster.jpg" alt="" loading="lazy"></div>
+      <div class="club__bg parallax" data-speed="0.1"><img src="assets/img/ur-poster.jpg" alt="" loading="lazy" decoding="async"></div>
       <div class="club__inner">
         <p class="eyebrow reveal">Entre pro clã</p>
         <h2 id="club-title" class="section__title split">Acesso antecipado<br>aos próximos drops.</h2>
