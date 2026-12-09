@@ -1,0 +1,7 @@
+# configs locais do editor
+.claude/
+
+# materiais brutos (o site usa as versões otimizadas em assets/)
+/*.png
+/*.jpeg
+/*.mp4
