@@ -1,0 +1,29 @@
+TKTR® · "12 E ACABOU." · ROTEIRO DE LOCUÇÃO (opcional)
+Vídeo 9:16 · 50 s · trilha 140 BPM (1 batida = 0,43 s)
+Voz: grave, seca, falada no tempo da batida. Sem "locutor de rádio".
+As legendas do vídeo já trazem este texto; grave por cima se quiser voz.
+
+TEMPO          FALA                                             NA TELA
+00,4 – 01,7    "Doze. Só doze."                                 12 gigante / SÓ 12. POR MODELO.
+04,5 – 06,9    "Isso aqui não é só roupa."                      logo TKTR — TATAKATTERU
+06,9 – 08,6    "É TKTR."                                        NÃO É SÓ ROUPA.
+08,6 – 11,8    "Cada modelo sai com apenas doze peças."         MODELO 01…04 · 12 UNIDADES
+12,0 – 13,6    "Acabou? Acabou."                                grade de 12 quadrados sumindo
+13,7 – 15,4    "Não tem reposição."                             SEM REPOSIÇÃO.
+15,4 – 18,0    "Entra no site,"                                 1 ENTRE NO SITE
+18,0 – 20,6    "escolhe o modelo,"                              2 ESCOLHA O SEU MODELO
+20,6 – 23,1    "escolhe o tamanho,"                             3 ESCOLHA O TAMANHO
+23,1 – 25,7    "confere quantas ainda restam…"                  4 CONFIRA O ESTOQUE
+25,7 – 29,1    "e finaliza. Simples assim."                     5 FINALIZE · PEDIDO CONFIRMADO
+29,1 – 30,9    "Caimento largo."                                close do tecido
+30,9 – 32,8    "Acabamento pesado."                             FEITO DIFERENTE.
+32,8 – 34,3    "Feito diferente."
+34,3 – 37,7    (sem fala — deixa a batida respirar)             CULTURA OVERSIZED.
+37,7 – 41,9    (sem fala — notificações e contagem)             RESTAM 7…5…3…1
+42,0 – 43,7    "Vacilou? Já era."                               ESGOTADO / dormiu? já era.
+43,7 – 44,0    SILÊNCIO TOTAL (0,3 s)
+44,0 – 46,3    "Garanta a sua antes que acabe."                 SEU ESTILO. SUA IDENTIDADE.
+46,3 – 50,0    "TKTR. Vista sua identidade."                    VISTA SUA IDENTIDADE. · site · @ · data
+
+Dica: grave cada frase separada, solte no início da batida indicada e
+abaixe a trilha uns 4 dB enquanto a voz fala.

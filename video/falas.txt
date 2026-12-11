@@ -1,0 +1,18 @@
+# id|velocidade|texto  — o início de cada fala (em batidas) está em dub.py
+01|0.9|Doze. <break time='250ms'/> Só doze.
+02|1.0|Isso aqui não é só roupa.
+03|0.9|É TKTR.
+04|1.05|Cada modelo sai com apenas doze peças.
+05|0.95|Acabou? <break time='200ms'/> Acabou.
+06|0.95|Não tem reposição.
+07|1.0|Entra no site,
+08|1.0|escolhe o modelo,
+09|1.0|escolhe o tamanho,
+10|1.0|confere quantas ainda restam...
+11|1.0|e finaliza. <break time='150ms'/> Simples assim.
+12|0.95|Caimento largo.
+13|0.95|Acabamento pesado.
+14|0.95|Feito diferente.
+15|0.95|Vacilou? <break time='150ms'/> Já era.
+16|1.05|Garanta a sua antes que acabe.
+17|0.9|TKTR. <break time='250ms'/> Vista sua identidade.

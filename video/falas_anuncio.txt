@@ -1,0 +1,19 @@
+# estilo "anúncio": narrador de criador de conteúdo, animado, direto, com energia (pt-BR-AntonioNeural)
+# id|velocidade|tom|texto
+01|+0%|+2Hz|Doze. Só doze!
+02|+10%|+0Hz|Isso aqui não é só roupa.
+03|+4%|+0Hz|É tê-cá-tê-érre!
+04|+14%|+2Hz|Cada modelo sai com apenas doze peças.
+05|+16%|+2Hz|Acabou? Acabou!
+06|+10%|+0Hz|Não tem reposição.
+07|+12%|+3Hz|Entra no site,
+08|+12%|+3Hz|escolhe o modelo,
+09|+12%|+3Hz|escolhe o tamanho,
+10|+12%|+3Hz|confere quantas ainda restam...
+11|+10%|+2Hz|e finaliza. Simples assim!
+12|+6%|+0Hz|Caimento largo.
+13|+6%|+0Hz|Acabamento pesado.
+14|+4%|+0Hz|Feito diferente.
+15|+22%|+0Hz|Vacilou? Já era!
+16|+14%|+2Hz|Garanta a sua antes que acabe!
+17|+4%|+0Hz|Tê-cá-tê-érre. Vista sua identidade.

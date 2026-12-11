@@ -1,0 +1,18 @@
+# id|velocidade|tom|texto   (voz pt-BR-AntonioNeural; pausas pela pontuação)
+01|-12%|-6Hz|Doze... Só doze.
+02|-4%|-6Hz|Isso aqui não é só roupa.
+03|-8%|-8Hz|É tê-cá-tê-érre.
+04|+4%|-6Hz|Cada modelo sai com apenas doze peças.
+05|+10%|-6Hz|Acabou? Acabou.
+06|+0%|-8Hz|Não tem reposição.
+07|+2%|-4Hz|Entra no site,
+08|+2%|-4Hz|escolhe o modelo,
+09|+2%|-4Hz|escolhe o tamanho,
+10|+2%|-4Hz|confere quantas ainda restam...
+11|+0%|-5Hz|e finaliza. Simples assim.
+12|-6%|-7Hz|Caimento largo.
+13|-6%|-7Hz|Acabamento pesado.
+14|-8%|-8Hz|Feito diferente.
+15|+20%|-8Hz|Vacilou? Já era.
+16|+6%|-6Hz|Garanta a sua antes que acabe.
+17|-4%|-8Hz|Tê-cá-tê-érre. Vista sua identidade.

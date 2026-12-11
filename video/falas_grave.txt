@@ -1,0 +1,19 @@
+# estilo "grave": voz grossa, calma e confiante, falada de perto (pt-BR-AntonioNeural)
+# id|velocidade|tom|texto
+01|-14%|-14Hz|Doze... Só doze.
+02|-8%|-14Hz|Isso aqui não é só roupa.
+03|-10%|-15Hz|É tê-cá-tê-érre.
+04|+0%|-14Hz|Cada modelo sai com apenas doze peças.
+05|+6%|-14Hz|Acabou? Acabou.
+06|-4%|-15Hz|Não tem reposição.
+07|-4%|-12Hz|Entra no site,
+08|-4%|-12Hz|escolhe o modelo,
+09|-4%|-12Hz|escolhe o tamanho,
+10|-2%|-12Hz|confere quantas ainda restam...
+11|-4%|-13Hz|e finaliza. Simples assim.
+12|-10%|-15Hz|Caimento largo.
+13|-8%|-15Hz|Acabamento pesado.
+14|-10%|-15Hz|Feito diferente.
+15|+16%|-15Hz|Vacilou? Já era.
+16|+2%|-14Hz|Garanta a sua antes que acabe.
+17|-8%|-15Hz|Tê-cá-tê-érre. Vista sua identidade.

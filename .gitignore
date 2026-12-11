@@ -5,3 +5,10 @@
 /*.png
 /*.jpeg
 /*.mp4
+
+# backups locais
+/backup/
+
+# vídeo: quadros extraídos e renders
+/video/build/
+/video/out/
